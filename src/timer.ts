@@ -1,50 +1,59 @@
 class Timer {
-	constructor(x, multi=1000) {
-    this.point = 0;
-    this._max = x * multi;
-    this.save_max = x;
-    this.isPause = false;
-    this.multi = multi;
-    this.reset();
-  }
+	private value: number;
+	private max: number;
+	private pause: boolean = false;
+	private save: number = 0;
 
-  set max(x) {
-    this._max = x * this.multi;
-  }
+	constructor(max: number, offset?: number) {
+		if (!Number.isFinite(max) || max <= 0)
+			throw new Error("Timer max must be greater than zero");
+		if (offset !== undefined && (!Number.isFinite(offset) || offset < 0 || offset >= max))
+			throw new Error("Timer offset must be between 0 and max");
+		this.max = max;
+		this.value = performance.now() + max - (offset ?? 0);
+	}
 
-  check(loop=false) {
-    if (this.isPause) return false;
-    if ((this.point - Date.now()) > 0) return false;
+	public stop(): void {
+		if (this.pause)
+			return;
+		
+		this.pause = true;
+		this.save = this.value - performance.now();
+	}
 
-    if (loop) this.reset();
-    return true;
-  }
+	public resume(): void {
+		if (!this.pause)
+			return;
 
-  delta() {
-    if (this.isPause)
-      return Math.min(Math.max(this.save_point / this._max, 0), 1);
-    return Math.min(Math.max(Math.max(this.point - Date.now(), 0) / this._max, 0), 1);
-  }
-  
-  count() {
-    return ~~(Math.abs(this.point - Date.now()) / this._max);
-  }
+		this.pause = false;
+		this.value = performance.now() + this.save;
+	}
 
-  reset(x=0) {
-    if (!x) this.point = Date.now() + this._max;
-    else this.point = Date.now() + x * this._max;
-  }
+	private get remaining(): number {
+		return this.pause ? this.save : this.value - performance.now();
+	}
 
-  pause() {
-    this.isPause = true;
-    this.save_point = this.point - Date.now();
-  }
+	public check(loop: boolean = false): boolean {
+		const remaining = this.remaining;
 
-  resume() {
-    this.isPause = false;
-    this.point = Date.now() + this.save_point;
-    delete this.save_point;
-  }
+		if (this.pause || remaining > 0)
+			return false;
+
+		if (loop)
+			this.value += (Math.floor(-remaining / this.max) + 1) * this.max;
+		return true;
+	}
+
+	public get delta(): number {
+		return Math.min(
+			Math.max(this.remaining / this.max, 0),
+			1
+		);
+	}
+
+	public get count(): number {
+		return Math.floor(Math.abs(this.remaining) / this.max);
+	}
 }
 
 export default Timer;
