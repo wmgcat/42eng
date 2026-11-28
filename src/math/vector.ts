@@ -1,6 +1,14 @@
-import * as _Math from "./math";
+import { math } from './math.js';
 
-export default class Vector {
+
+export const vector = {};
+
+vector.add = (a, b) => new Vector(a.x + b.x, a.y + b.y);
+vector.sub = (a, b) => new Vector(a.x - b.x, a.y - b.y);
+
+vector.dist = (a, b) => math.distance(a.x, a.y, b.x, b.y);
+
+export class Vector {
   constructor(x, y) {
     this.x = x;
     this.y = y;
@@ -17,19 +25,11 @@ export default class Vector {
     this.y += b.y;
   }
 
-  invert() { return new Vector(-this.x, -this.y); }
-
-  copy() { return new Vector(this.x, this.y); }
-}
-
-let is_init = false;
-export function init() {
-  if (is_init) return;
-  _Math.init();
-  Math.vector = {
-    add: (a, b) => new Vector(a.x + b.x, a.y + b.y),
-    sub: (a, b) => new Vector(a.x - b.x, a.y - b.y),
-    distance: (a, b) => Math.distance(a.x, a.y, b.x, b.y)
+  invert() {
+    return new Vector(-this.x, -this.y);
   }
-  is_init = true;
+
+  copy() {
+    return new Vector(this.x, this.y);
+  }
 }
