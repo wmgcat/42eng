@@ -1,6 +1,9 @@
-import { Position, Position2D } from "./position";
+import {
+	Position,
+	Position2D
+} from "./position";
 
 export {
-    Position,
-    Position2D
+	Position,
+	Position2D
 }

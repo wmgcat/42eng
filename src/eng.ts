@@ -124,11 +124,14 @@ export default class Game {
       this.focus = false;
       this.event('blur');
     });
-    this.canvasID.addEventListener('wheel', e => {
+    window.addEventListener('wheel', e => {
       if (!this.config.ignoreScroll)
         e.preventDefault();
     });
-    this.canvasID.addEventListener('contextmenu', e => e.preventDefault());
+    window.addEventListener('contextmenu', e => {
+      e.preventDefault();
+      this.event('right');
+    });
 
     const funcKeyHandler = e => {
       if (e.key == 'Escape')

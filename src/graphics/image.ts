@@ -1,9 +1,3 @@
-/**
- * @file Модуль изображений
- * @author wmgcat
- * @version 1.2
-*/
-
 export class _Image {
   constructor(game, path, left, top, w, h, xoff, yoff, frames, speed=1, offset=0) {
     this.game = game;

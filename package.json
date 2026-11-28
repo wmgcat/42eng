@@ -30,6 +30,9 @@
     "@rspack/cli": "^2.0.1",
     "@rspack/core": "^2.0.1",
     "@rspack/dev-server": "^2.0.1",
-    "nw-builder": "^4.17.10"
+    "csv-loader": "^3.0.5",
+    "jsdom": "^29.1.1",
+    "nw-builder": "^4.17.10",
+    "vitest": "^5.1.2"
   }
 }

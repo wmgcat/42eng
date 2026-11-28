@@ -1,4 +1,3 @@
-import WASM from './wasm';
 import Timer from './timer';
 import * as Language from './language';
 import * as Gamepad from './gamepad';
@@ -9,7 +8,6 @@ import { mMath, random, mVector, Vector, Ease } from './math';
 import { Graphics, Text, _Image as Image } from './graphics';
 
 export {
-  WASM,
   Timer,
   Language,
   Gamepad,

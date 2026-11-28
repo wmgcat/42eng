@@ -1,5 +1,4 @@
 import { Graphics } from "..";
-import { _Image as Image } from "./image";
 
 const ALIGN = {
   'left-top': ['left', 'top'],

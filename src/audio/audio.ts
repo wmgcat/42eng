@@ -1,15 +1,8 @@
-/**
- * @file Модуль аудио
- * @author wmgcat
- * @version 1.1
-*/
-
 export const audio = {}
 
 audio.stack = {};
 audio.listener = [];
 audio.volumes = {};
-
 
 const MAX_LISTENER = 25;
 

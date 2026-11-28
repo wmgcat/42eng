@@ -49,6 +49,13 @@ export default defineConfig({
         type: "javascript/auto"
       },
       {
+        test: /\.csv$/,
+        use: {
+          loader: "csv-loader",
+          options: { dynamicTyping: true, header: false, skipEmptyLines: true }
+        }
+      },
+      {
         test: asset_regex,
         type: "asset",
         parser: {
@@ -73,13 +80,6 @@ export default defineConfig({
       filename: "index.html",
       templateContent: ({ compilation }) => {
         const js = compilation.assets["index.bundle.js"].source();
-        const assets = Object.entries(compilation.assets)
-          .filter(([ key ]) => asset_regex.test(key))
-          .map(([ key, value ]) => ({
-            name: key,
-            content: value.source()
-          }));
-        
         return `
           <!doctype html>
           <html>
@@ -92,11 +92,6 @@ export default defineConfig({
             <body>
               <canvas id="game"></canvas>
               <canvas id="text"></canvas>
-              ${assets?.map(
-                (asset) =>
-                  `<script>window['${asset.name}'] = '${Buffer.from(asset.content).toString("base64")}';</script>`
-              )
-              .join("")}
               <script type="text/javascript">${js}</script>
             </body>
           </html>

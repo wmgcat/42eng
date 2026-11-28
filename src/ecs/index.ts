@@ -3,7 +3,7 @@ import * as Systems from "./systems";
 import * as Components from "./components";
 
 export {
-    Entities,
-    Systems,
-    Components
+	Entities,
+	Systems,
+	Components
 }
