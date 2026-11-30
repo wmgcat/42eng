@@ -1,6 +1,7 @@
 import Byte from "./numerics/byte";
 import Timer from "./utils/timer";
 import Keyboard from "./input/keyboard";
+import Gamepad from "./input/gamepad";
 import Ease from "./numerics/ease";
 import Mathf from "./numerics/mathf";
 import Random from "./numerics/random";
@@ -25,6 +26,7 @@ export {
 	Byte,
 	Timer,
 	Keyboard,
+	Gamepad,
 	Ease,
 	Mathf,
 	Random,
