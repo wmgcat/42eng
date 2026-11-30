@@ -3,6 +3,7 @@ import {
 	it,
 	expect,
 	beforeEach,
+	afterEach,
 	vi
 } from "vitest";
 import Random from "./random";
@@ -13,6 +14,8 @@ describe("Random", () => {
 	beforeEach(() => {
 		random = new Random(123);
 	});
+
+	afterEach(() => vi.restoreAllMocks());
 
 	it("create: check initial seed", () => {
 		expect(random.seed).toBe(123);
@@ -97,6 +100,14 @@ describe("Random", () => {
 		expect(random.rand()).toBe(first);
 	});
 
+	it("rand: keeps sequence after millions of calls", () => {
+		for (let i = 0; i < 6000000; i++)
+			random.rand();
+
+		// Value of the same position when the state stays 32 bit
+		expect(random.rand()).toBeCloseTo(0.2657061175);
+	});
+
 	it("int: return integer in range", () => {
 		const value = random.int(1, 10);
 
@@ -134,6 +145,11 @@ describe("Random", () => {
 		expect(() => random.int(1, Infinity)).toThrow();
 	});
 
+	it("int: keeps sequence after invalid range", () => {
+		expect(() => random.int(10, 1)).toThrow();
+		expect(random.seed).toBe(123);
+	});
+
 	it("range: return value in range", () => {
 		const value = random.range(-5, 5);
 
@@ -169,5 +185,10 @@ describe("Random", () => {
 		expect(() => random.range(10, 1)).toThrow();
 		expect(() => random.range(NaN, 10)).toThrow();
 		expect(() => random.range(1, Infinity)).toThrow();
+	});
+
+	it("range: keeps sequence after invalid range", () => {
+		expect(() => random.range(10, 1)).toThrow();
+		expect(random.seed).toBe(123);
 	});
 });

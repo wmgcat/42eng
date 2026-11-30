@@ -2,7 +2,7 @@ import {
 	describe,
 	it,
 	expect,
-    beforeEach
+	beforeEach
 } from "vitest";
 import Vector2D from "./vector-2d";
 
@@ -32,6 +32,13 @@ describe("Vector2D", () => {
 		expect(vector.y).toBe(0);
 	});
 
+	it("create: keeps invalid coordinates", () => {
+		const vector = new Vector2D(NaN, Infinity);
+
+		expect(vector.x).toBeNaN();
+		expect(vector.y).toBe(Infinity);
+	});
+
 	it("angle: returns vector angle", () => {
 		expect(new Vector2D(1, 0).angle).toBe(0);
 		expect(new Vector2D(0, 1).angle).toBeCloseTo(Math.PI / 2);
@@ -42,6 +49,10 @@ describe("Vector2D", () => {
 	it("angle: supports negative coordinates", () => {
 		expect(new Vector2D(-1, -1).angle).toBeCloseTo(-3 * Math.PI / 4);
 		expect(new Vector2D(1, -1).angle).toBeCloseTo(-Math.PI / 4);
+	});
+
+	it("angle: handles zero vector", () => {
+		expect(new Vector2D().angle).toBe(0);
 	});
 
 	it("add: adds vector coordinates", () => {
@@ -62,6 +73,38 @@ describe("Vector2D", () => {
 		expect(vector.add(new Vector2D(1, 1))).toBe(vector);
 	});
 
+	it("add: keeps argument", () => {
+		const other = new Vector2D(2, 3);
+		vector.add(other);
+
+		expect(other).toEqual(new Vector2D(2, 3));
+	});
+
+	it("add: spreads invalid coordinate", () => {
+		vector.add(new Vector2D(NaN, 0));
+
+		expect(vector.x).toBeNaN();
+		expect(vector.y).toBe(4);
+	});
+
+	it("set: sets vector coordinates", () => {
+		vector.set(-1, 2);
+
+		expect(vector.x).toBe(-1);
+		expect(vector.y).toBe(2);
+	});
+
+	it("set: returns current vector", () => {
+		expect(vector.set(1, 1)).toBe(vector);
+	});
+
+	it("set: keeps invalid coordinates", () => {
+		vector.set(NaN, Infinity);
+
+		expect(vector.x).toBeNaN();
+		expect(vector.y).toBe(Infinity);
+	});
+
 	it("sub: subtracts vector coordinates", () => {
 		vector.sub(new Vector2D(2, 3));
 
@@ -78,6 +121,20 @@ describe("Vector2D", () => {
 
 	it("sub: returns current vector", () => {
 		expect(vector.sub(new Vector2D(1, 1))).toBe(vector);
+	});
+
+	it("sub: keeps argument", () => {
+		const other = new Vector2D(2, 3);
+		vector.sub(other);
+
+		expect(other).toEqual(new Vector2D(2, 3));
+	});
+
+	it("sub: spreads invalid coordinate", () => {
+		vector.sub(new Vector2D(0, NaN));
+
+		expect(vector.x).toBe(3);
+		expect(vector.y).toBeNaN();
 	});
 
 	it("setMagnitude: sets vector magnitude", () => {
@@ -120,6 +177,13 @@ describe("Vector2D", () => {
 		expect(vector.setMagnitude(10)).toBe(vector);
 	});
 
+	it("setMagnitude: spreads invalid magnitude", () => {
+		vector.setMagnitude(NaN);
+
+		expect(vector.x).toBeNaN();
+		expect(vector.y).toBeNaN();
+	});
+
 	it("distance: returns distance between vectors", () => {
 		expect(vector.distance(new Vector2D(0, 0))).toBe(5);
 	});
@@ -134,18 +198,33 @@ describe("Vector2D", () => {
 		expect(vector.distance(new Vector2D(3, 4))).toBe(0);
 	});
 
-	it("invert: returns inverted vector", () => {
-		const result = vector.invert();
-
-		expect(result.x).toBe(-3);
-		expect(result.y).toBe(-4);
+	it("distance: returns NaN for invalid vector", () => {
+		expect(vector.distance(new Vector2D(NaN, 0))).toBeNaN();
 	});
 
-	it("invert: doesn't modify original vector", () => {
+	it("invert: inverts vector coordinates", () => {
 		vector.invert();
+
+		expect(vector.x).toBe(-3);
+		expect(vector.y).toBe(-4);
+	});
+
+	it("invert: restores vector when applied twice", () => {
+		vector.invert().invert();
 
 		expect(vector.x).toBe(3);
 		expect(vector.y).toBe(4);
+	});
+
+	it("invert: returns current vector", () => {
+		expect(vector.invert()).toBe(vector);
+	});
+
+	it("invert: keeps invalid coordinate", () => {
+		vector.set(NaN, 1).invert();
+
+		expect(vector.x).toBeNaN();
+		expect(vector.y).toBe(-1);
 	});
 
 	it("copy: returns vector copy", () => {
@@ -187,6 +266,10 @@ describe("Vector2D", () => {
 		).toBe(-23);
 	});
 
+	it("dot: returns NaN for invalid vector", () => {
+		expect(vector.dot(new Vector2D(NaN, 0))).toBeNaN();
+	});
+
 	it("rotate: rotates vector by 90 degrees", () => {
 		const vector = new Vector2D(1, 0).rotate(Math.PI / 2);
 
@@ -220,17 +303,33 @@ describe("Vector2D", () => {
 		expect(vector.rotate(Math.PI / 2)).toBe(vector);
 	});
 
-	it("normalize: returns unit vector", () => {
-		const result = vector.normalize();
+	it("rotate: spreads invalid angle", () => {
+		vector.rotate(NaN);
 
-		expect(Math.hypot(result.x, result.y)).toBeCloseTo(1);
+		expect(vector.x).toBeNaN();
+		expect(vector.y).toBeNaN();
 	});
 
-	it("normalize: doesn't modify original vector", () => {
+	it("normalize: sets unit magnitude", () => {
 		vector.normalize();
+
+		expect(vector.x).toBeCloseTo(0.6);
+		expect(vector.y).toBeCloseTo(0.8);
+	});
+
+	it("normalize: returns current vector", () => {
+		expect(vector.normalize()).toBe(vector);
+	});
+
+	it("copy: keeps original vector after transformations", () => {
+		vector.copy().invert().normalize();
 
 		expect(vector.x).toBe(3);
 		expect(vector.y).toBe(4);
+	});
+
+	it("copy: keeps invalid coordinate", () => {
+		expect(vector.set(NaN, 1).copy().x).toBeNaN();
 	});
 
 	it("normalize: supports negative coordinates", () => {

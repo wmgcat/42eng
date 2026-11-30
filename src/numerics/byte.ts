@@ -2,8 +2,12 @@ class Byte<K extends string> {
 	private values = new Map<K, bigint>();
 	private value = 0n;
 
-  constructor(keys?: readonly K[]) {
-		for (const key of keys) {
+	/**
+	 * Create flags
+	 * @param keys - Flag names
+	*/
+	public constructor(keys?: readonly K[]) {
+		for (const key of (keys ?? [])) {
 			if (this.values.has(key))
 				continue;
 
@@ -19,7 +23,7 @@ class Byte<K extends string> {
 		return this.values.get(key) ?? 0n;
 	}
 
-	/** 
+	/**
 	 * Get current value
 	*/
 	public get currentValue(): bigint {
@@ -37,34 +41,37 @@ class Byte<K extends string> {
 	 * Sum keys
 	 * @param keys - Keys
 	*/
-  public add(...keys: K[]): boolean {
-		for (const key of keys)
+	public add(...keys: K[]): boolean {
+		for (const key of (keys ?? []))
 			this.value |= this.values.get(key) ?? 0n;
 
 		return true;
-  }
+	}
 
 	/**
 	 * Clear keys
 	 * @param keys - Keys
 	*/
-  public clear(...keys: K[]): boolean {
-		if (!keys?.length) {
-			this.value = 0n;
-			return true;
-		}
-
-		for (const key of keys)
+	public clear(...keys: K[]): boolean {
+		for (const key of (keys ?? []))
 			this.value &= ~(this.values.get(key) ?? 0n);
 
 		return true;
-  }
+	}
+
+	/**
+	 * Full clear
+	*/
+	public reset(): boolean {
+		this.value = 0n;
+		return true;
+	}
 
 	/**
 	 * Check keys in values
 	 * @param keys - Keys
 	*/
-  public check(...keys: K[]): boolean {
+	public check(...keys: K[]): boolean {
 		if (!keys?.length)
 			return this.value === 0n;
 
@@ -72,7 +79,7 @@ class Byte<K extends string> {
 			const value = this.values.get(key);
 			return value !== undefined && (this.value & value) !== 0n;
 		});
-  }
+	}
 }
 
 export default Byte;

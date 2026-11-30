@@ -44,12 +44,47 @@ describe("Ease", () => {
 	});
 
 	describe("endpoints", () => {
-		it.each(methods)(" %s: returns 0 at start", (method) => {
+		it.each(methods)("%s: returns 0 at start", (method) => {
 			expect(Ease[method](0)).toBeCloseTo(0);
 		});
 
-		it.each(methods)(" %s: returns 1 at end", (method) => {
+		it.each(methods)("%s: returns 1 at end", (method) => {
 			expect(Ease[method](1)).toBeCloseTo(1);
+		});
+	});
+
+	describe("invalid progress", () => {
+		// These methods check start by !x, which is true for NaN
+		const start: readonly string[] = [
+			"inOutExpo",
+			"inElastic",
+			"outElastic",
+			"inOutElastic"
+		];
+
+		it.each(methods.filter(method => !start.includes(method)))("%s: returns NaN for NaN", (method) => {
+			expect(Ease[method](NaN)).toBeNaN();
+		});
+
+		it.each(methods.filter(method => start.includes(method)))("%s: handles NaN as start", (method) => {
+			expect(Ease[method](NaN)).toBe(0);
+		});
+
+		it("inCirc: returns NaN above range", () => {
+			expect(Ease.inCirc(2)).toBeNaN();
+		});
+
+		it("outCirc: returns NaN below range", () => {
+			expect(Ease.outCirc(-1)).toBeNaN();
+		});
+
+		it("inOutCirc: returns NaN outside range", () => {
+			expect(Ease.inOutCirc(-1)).toBeNaN();
+			expect(Ease.inOutCirc(2)).toBeNaN();
+		});
+
+		it("inQuad: doesn't limit progress", () => {
+			expect(Ease.inQuad(2)).toBe(4);
 		});
 	});
 

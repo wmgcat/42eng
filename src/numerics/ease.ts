@@ -101,7 +101,7 @@ class Ease {
 	}
 
 	/**
- 	 * InQuad
+	 * InQuad
 	 * @param x - Progress [0, 1]
 	 * @example
 	 * Ease.inQuad(0.5) // 0.2500
@@ -497,7 +497,7 @@ class Ease {
 	}
 
 	/**
- 	 * InExpo
+	 * InExpo
 	 * @param x - Progress [0, 1]
 	 * @example
 	 * Ease.inExpo(0.5) // 0.0312
@@ -530,7 +530,7 @@ class Ease {
 	}
 
 	/**
- 	 * OutExpo
+	 * OutExpo
 	 * @param x - Progress [0, 1]
 	 * @example
 	 * Ease.outExpo(0.5) // 0.9688
@@ -563,7 +563,7 @@ class Ease {
 	}
 
 	/**
- 	 * InOutExpo
+	 * InOutExpo
 	 * @param x - Progress [0, 1]
 	 * @example
 	 * Ease.inOutExpo(0.5) // 0.5000
@@ -594,7 +594,7 @@ class Ease {
 	public static inOutExpo(x: number): number {
 		if (!x)
 			return 0;
-		if (x == 1)
+		if (x === 1)
 			return 1;
 		return (x < .5 ? 2 ** (20 * x - 10) : (2 - 2 ** (-20 * x + 10))) * .5;
 	}
@@ -830,7 +830,7 @@ class Ease {
 	public static inElastic(x: number): number {
 		if (!x)
 			return 0;
-		if (x == 1)
+		if (x === 1)
 			return 1;
 		return -(2 ** (10 * x - 10)) * Mathf.sin((x * 10 - 10.75) * ((2 * Mathf.PI) / 3));
 	}
@@ -867,7 +867,7 @@ class Ease {
 	public static outElastic(x: number): number {
 		if (!x)
 			return 0;
-		if (x == 1)
+		if (x === 1)
 			return 1;
 		return 2 ** (-10 * x) * Mathf.sin((x * 10 - .75) * ((2 * Mathf.PI) / 3)) + 1;
 	}
@@ -904,9 +904,9 @@ class Ease {
 	public static inOutElastic(x: number): number {
 		if (!x)
 			return 0;
-		if (x == 1)
+		if (x === 1)
 			return 1;
-		
+
 		const y = (2 * Mathf.PI) / 4.5;
 		return x < .5 ? -((2 ** (20 * x - 10)) * Mathf.sin((20 * x - 11.125) * y)) * .5 : ((2 ** (-20 * x + 10)) * Mathf.sin((20 * x - 11.125) * y)) * .5 + 1;
 	}
@@ -942,7 +942,7 @@ class Ease {
 	*/
 	public static outBounce(x: number): number {
 		const y = 7.5625;
-    const d = 2.75;
+		const d = 2.75;
 		if (x < 1 / d)
 			return y * x * x;
 		if (x < 2 / d)
@@ -982,7 +982,7 @@ class Ease {
 	 *           0          .2          .4          .6          .8           1
 	*/
 	public static inBounce(x: number): number {
-		return 1 - this.outBounce(1 - x);
+		return 1 - Ease.outBounce(1 - x);
 	}
 
 	/**
@@ -1015,7 +1015,7 @@ class Ease {
 	 *           0          .2          .4          .6          .8           1
 	*/
 	public static inOutBounce(x: number): number {
-		return (x < .5 ? (1 - this.outBounce(1 - 2 * x)) : (1 + this.outBounce(2 * x - 1))) * .5;
+		return (x < .5 ? (1 - Ease.outBounce(1 - 2 * x)) : (1 + Ease.outBounce(2 * x - 1))) * .5;
 	}
 }
 

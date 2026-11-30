@@ -1,22 +1,4 @@
-export class MathBase {
-  static readonly PI = Math.PI;
-  static readonly E = Math.E;
-
-  static abs = Math.abs;
-  static floor = Math.floor;
-  static ceil = Math.ceil;
-  static round = Math.round;
-  static sqrt = Math.sqrt;
-  static pow = Math.pow;
-  static min = Math.min;
-  static max = Math.max;
-  static random = Math.random;
-  static sin = Math.sin;
-  static cos = Math.cos;
-  static tan = Math.tan;
-  static atan2 = Math.atan2;
-  static hypot = Math.hypot;
-}
+import MathBase from "./math-base";
 
 class Mathf extends MathBase {
 	/**
@@ -32,7 +14,7 @@ class Mathf extends MathBase {
 		x2: number,
 		y2: number
 	): number {
-		return this.hypot(y2 - y1, x2 - x1);
+		return Mathf.hypot(y2 - y1, x2 - x1);
 	}
 
 	/**
@@ -48,7 +30,7 @@ class Mathf extends MathBase {
 		x2: number,
 		y2: number
 	): number {
-		return this.atan2(y2 - y1, x2 - x1);
+		return Mathf.atan2(y2 - y1, x2 - x1);
 	}
 
 	/**
@@ -66,9 +48,9 @@ class Mathf extends MathBase {
 	}
 
 	/**
-	 * Clamp 
+	 * Clamp
 	 * @param x - X
-	 * @param min - Min X 
+	 * @param min - Min X
 	 * @param max - Max X
 	*/
 	public static clamp(
@@ -76,7 +58,7 @@ class Mathf extends MathBase {
 		min: number,
 		max: number
 	): number {
-		return this.min(this.max(x, min), max);
+		return Mathf.min(Mathf.max(x, min), max);
 	}
 
 	/**
@@ -84,7 +66,7 @@ class Mathf extends MathBase {
 	 * @param x - X
 	*/
 	public static toRadians(x: number): number {
-		return x * this.PI / 180;
+		return x * Mathf.PI / 180;
 	}
 
 	/**
@@ -92,7 +74,7 @@ class Mathf extends MathBase {
 	 * @param x - X
 	*/
 	public static toDegrees(x: number): number {
-		return x / this.PI * 180;
+		return x / Mathf.PI * 180;
 	}
 }
 

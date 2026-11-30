@@ -22,7 +22,7 @@ describe("Timer", () => {
 
 	it("create: initializes timer", () => {
 		expect(timer.delta).toBe(1);
-		expect(timer.count).toBe(1);
+		expect(timer.count).toBe(0);
 	});
 
 	it("create: applies initial offset", () => {
@@ -133,20 +133,52 @@ describe("Timer", () => {
 		expect(timer.delta).toBe(0);
 	});
 
-	it("count: returns elapsed intervals", () => {
-		time = 2500;
+	it("count: returns zero before expiration", () => {
+		time = 999;
 
-		expect(timer.count).toBe(1);
+		expect(timer.count).toBe(0);
 	});
 
-	it("count: returns remaining full intervals", () => {
-		const timer = new Timer(1000, 250);
+	it("count: returns zero right after expiration", () => {
+		time = 1000;
 
 		expect(timer.count).toBe(0);
 	});
 
 	it("count: returns zero before first full interval", () => {
-		time = 1500;
+		time = 1999;
+
+		expect(timer.count).toBe(0);
+	});
+
+	it("count: returns elapsed intervals", () => {
+		time = 2000;
+		expect(timer.count).toBe(1);
+
+		time = 3500;
+		expect(timer.count).toBe(2);
+	});
+
+	it("count: considers initial offset", () => {
+		const timer = new Timer(1000, 250);
+
+		expect(timer.count).toBe(0);
+
+		time = 1750;
+		expect(timer.count).toBe(1);
+	});
+
+	it("count: doesn't change while paused", () => {
+		time = 250;
+		timer.stop();
+
+		time = 5000;
+		expect(timer.count).toBe(0);
+	});
+
+	it("count: resets after loop restart", () => {
+		time = 3500;
+		timer.check(true);
 
 		expect(timer.count).toBe(0);
 	});

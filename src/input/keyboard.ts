@@ -57,7 +57,7 @@ class Keyboard<K extends string> {
 			}
 		}
 
-		this.press.clear();
+		this.press.reset();
 	}
 
 	/**
@@ -96,8 +96,8 @@ class Keyboard<K extends string> {
 	 * Reset press and release states
 	*/
 	public reset(): boolean {
-		this.press.clear();
-		this.release.clear();
+		this.press.reset();
+		this.release.reset();
 
 		return true;
 	}

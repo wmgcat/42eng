@@ -67,10 +67,10 @@ class Timer {
 	}
 
 	/**
-	 * Get timer done counts
+	 * Get full intervals elapsed after timer done
 	*/
 	public get count(): number {
-		return Mathf.floor(Mathf.abs(this.remaining) / this.max);
+		return Mathf.floor(Mathf.max(-this.remaining, 0) / this.max);
 	}
 }
 

@@ -1,10 +1,23 @@
 import Mathf from "./mathf";
 
+/**
+ * 2D vector
+ *
+ * Methods that transform the vector modify it and return it.
+ * Use copy() to keep the original.
+ * @example
+ * const direction = velocity.copy().normalize();
+*/
 class Vector2D {
 	public x: number = 0;
 	public y: number = 0;
 
-	constructor(x?: number, y?: number) {
+	/**
+	 * Create vector
+	 * @param x - X
+	 * @param y - Y
+	*/
+	public constructor(x?: number, y?: number) {
 		this.x = x ?? 0;
 		this.y = y ?? 0;
 	}
@@ -23,6 +36,18 @@ class Vector2D {
 	public add(vector: Vector2D): Vector2D {
 		this.x += vector.x;
 		this.y += vector.y;
+
+		return this;
+	}
+
+	/**
+	 * Set coords
+	 * @param x - X
+	 * @param y - Y
+	*/
+	public set(x: number, y: number): Vector2D {
+		this.x = x;
+		this.y = y;
 
 		return this;
 	}
@@ -66,7 +91,10 @@ class Vector2D {
 	 * Invert vector
 	*/
 	public invert(): Vector2D {
-		return new Vector2D(-this.x, -this.y);
+		this.x = -this.x;
+		this.y = -this.y;
+
+		return this;
 	}
 
 	/**
@@ -103,7 +131,7 @@ class Vector2D {
 	 * Normalize vector
 	*/
 	public normalize(): Vector2D {
-		return this.copy().setMagnitude(1);
+		return this.setMagnitude(1);
 	}
 }
 
