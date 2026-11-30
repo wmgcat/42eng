@@ -1,4 +1,4 @@
-import Byte from "../byte";
+import Byte from "../numerics/byte";
 
 class Keyboard<K extends string> {
 	private rules = new Map<string, K>();

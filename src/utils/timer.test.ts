@@ -150,5 +150,4 @@ describe("Timer", () => {
 
 		expect(timer.count).toBe(0);
 	});
-
 });

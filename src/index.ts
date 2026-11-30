@@ -1,25 +1,17 @@
-import Timer from './timer';
-import * as Language from './language';
-import * as Gamepad from './gamepad';
-import Controller from './controller';
-import Byte from './byte';
-import * as Audio from './audio';
-import { mMath, random, mVector, Vector, Ease } from './math';
-import { Graphics, Text, _Image as Image } from './graphics';
+import Byte from "./numerics/byte";
+import Timer from "./utils/timer";
+import Keyboard from "./input/keyboard";
+import Ease from "./numerics/ease";
+import Mathf from "./numerics/mathf";
+import Random from "./numerics/random";
+import Vector2D from "./numerics/vector-2d";
 
 export {
-  Timer,
-  Language,
-  Gamepad,
-  Controller,
-  Byte,
-  Audio,
-  mMath,
-  random,
-  mVector,
-  Vector,
-  Ease,
-  Graphics,
-  Text,
-  Image
+	Byte,
+	Timer,
+	Keyboard,
+	Ease,
+	Mathf,
+	Random,
+	Vector2D
 }

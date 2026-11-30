@@ -1,3 +1,5 @@
+import Mathf from "../numerics/mathf";
+
 class Timer {
 	private value: number;
 	private max: number;
@@ -13,6 +15,9 @@ class Timer {
 		this.value = performance.now() + max - (offset ?? 0);
 	}
 
+	/**
+	 * Pause timer
+	*/
 	public stop(): void {
 		if (this.pause)
 			return;
@@ -21,6 +26,9 @@ class Timer {
 		this.save = this.value - performance.now();
 	}
 
+	/**
+	 * Resume timer
+	*/
 	public resume(): void {
 		if (!this.pause)
 			return;
@@ -29,10 +37,17 @@ class Timer {
 		this.value = performance.now() + this.save;
 	}
 
+	/**
+	 * Current time
+	*/
 	private get remaining(): number {
 		return this.pause ? this.save : this.value - performance.now();
 	}
 
+	/**
+	 * Check timer done
+	 * @param loop - Reset timer before done
+	*/
 	public check(loop: boolean = false): boolean {
 		const remaining = this.remaining;
 
@@ -40,19 +55,22 @@ class Timer {
 			return false;
 
 		if (loop)
-			this.value += (Math.floor(-remaining / this.max) + 1) * this.max;
+			this.value += (Mathf.floor(-remaining / this.max) + 1) * this.max;
 		return true;
 	}
 
+	/**
+	 * Get delta
+	*/
 	public get delta(): number {
-		return Math.min(
-			Math.max(this.remaining / this.max, 0),
-			1
-		);
+		return Mathf.clamp(this.remaining / this.max, 0, 1);
 	}
 
+	/**
+	 * Get timer done counts
+	*/
 	public get count(): number {
-		return Math.floor(Math.abs(this.remaining) / this.max);
+		return Mathf.floor(Mathf.abs(this.remaining) / this.max);
 	}
 }
 
